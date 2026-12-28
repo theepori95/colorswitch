@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="The Last Sketch — a hand-drawn puzzle-platformer about finishing what was left unfinished. A world waiting to be completed.">
+  <title>The Last Sketch — A world waiting to be completed</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23F1EEE7'/%3E%3Cpath d='M14 46 L46 14 L54 22 L22 54 Z' fill='%23171717'/%3E%3Cpath d='M14 46 L22 54 L10 58 Z' fill='%23383838'/%3E%3Cpath d='M40 20 L48 28' stroke='%23F1EEE7' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="landing">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="app">
+
+    <!-- ============================== LANDING ============================== -->
+    <section id="screen-landing" class="screen landing is-active" aria-label="Main menu">
+      <canvas id="landing-canvas" width="1280" height="720" aria-hidden="true"></canvas>
+      <div class="landing-wash" aria-hidden="true"></div>
+      <div class="landing-inner" id="main-content">
+        <header class="hero-head">
+          <p class="eyebrow hero-eyebrow"><span class="rule" aria-hidden="true"></span>A hand-drawn journey through the unfinished</p>
+          <h1 class="hero-title">
+            <span class="title-line">THE LAST</span>
+            <span class="title-line title-accent">SKETCH</span>
+          </h1>
+          <p class="hero-tagline">A world waiting to be completed.</p>
+        </header>
+
+        <nav class="main-menu" aria-label="Main menu">
+          <button type="button" class="menu-btn menu-primary" id="btn-new-game">
+            <span class="menu-num">01</span>
+            <span class="menu-copy"><span class="menu-label">NEW GAME</span><span class="menu-sub">Open a fresh sketchbook</span></span>
+            <span class="menu-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="menu-btn" id="btn-continue">
+            <span class="menu-num">02</span>
+            <span class="menu-copy"><span class="menu-label">CONTINUE</span><span class="menu-sub" id="continue-detail">No journey yet</span></span>
+            <span class="menu-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="menu-btn" id="btn-levels">
+            <span class="menu-num">03</span>
+            <span class="menu-copy"><span class="menu-label">LEVEL SELECT</span><span class="menu-sub">Three chapters of the drawing</span></span>
+            <span class="menu-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="menu-btn" id="btn-settings">
+            <span class="menu-num">04</span>
+            <span class="menu-copy"><span class="menu-label">SETTINGS</span><span class="menu-sub">Sound, display &amp; controls</span></span>
+            <span class="menu-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="menu-btn" id="btn-credits">
+            <span class="menu-num">05</span>
+            <span class="menu-copy"><span class="menu-label">CREDITS</span><span class="menu-sub">How this sketchbook was made</span></span>
+            <span class="menu-arrow" aria-hidden="true">→</span>
+          </button>
+        </nav>
+
+        <footer class="landing-foot">
+          <div class="progress-ticker" id="landing-progress">0 / 3 chapters restored · 0 / 9 memories</div>
+          <div class="foot-sign">Graphite · paper · patience</div>
+        </footer>
+      </div>
+      <div class="landing-corner" aria-hidden="true">
+        <span>An unfinished world</span>
+        <span>Drawn in pencil</span>
+        <span>Est. in the margins</span>
+      </div>
+    </section>
+
+    <!-- ============================== LEVEL SELECT ============================== -->
+    <section id="screen-levels" class="screen page" aria-label="Level select" hidden>
+      <div class="page-inner wide">
+        <header class="page-head">
+          <button type="button" class="btn btn-ghost" id="levels-back">← Back</button>
+          <div class="page-titles">
+            <p class="eyebrow">The sketchbook</p>
+            <h2>Choose a chapter</h2>
+          </div>
+          <div class="page-meta" id="levels-summary"></div>
+        </header>
+        <div class="level-grid" id="level-cards"></div>
+        <p class="page-footnote">Everything is drawn by hand and by code — no two chapters are finished the same way.</p>
+      </div>
+    </section>
+
+    <!-- ============================== SETTINGS ============================== -->
+    <section id="screen-settings" class="screen page" aria-label="Settings" hidden>
+      <div class="page-inner medium">
+        <header class="page-head">
+          <button type="button" class="btn btn-ghost" id="settings-back">← Back</button>
+          <div class="page-titles">
+            <p class="eyebrow">Tune the sketchbook</p>
+            <h2>Settings</h2>
+          </div>
+          <div class="page-meta" id="settings-meta">Changes save immediately</div>
+        </header>
+
+        <div class="settings-grid">
+          <section class="panel" aria-labelledby="settings-audio-title">
+            <div class="panel-head">
+              <h3 id="settings-audio-title">Sound</h3>
+              <span class="panel-tag">Procedural Web Audio</span>
+            </div>
+            <div class="slider-row">
+              <label for="set-master">Master volume</label>
+              <input type="range" id="set-master" min="0" max="100" step="1" value="80">
+              <output for="set-master" id="out-master">80</output>
+            </div>
+            <div class="slider-row">
+              <label for="set-music">Music volume</label>
+              <input type="range" id="set-music" min="0" max="100" step="1" value="55">
+              <output for="set-music" id="out-music">55</output>
+            </div>
+            <div class="slider-row">
+              <label for="set-sfx">Effects volume</label>
+              <input type="range" id="set-sfx" min="0" max="100" step="1" value="80">
+              <output for="set-sfx" id="out-sfx">80</output>
+            </div>
+            <p class="panel-note" id="audio-note">Music and sounds are synthesized live after your first click or key press.</p>
+          </section>
+
+          <section class="panel" aria-labelledby="settings-display-title">
+            <div class="panel-head">
+              <h3 id="settings-display-title">Display</h3>
+              <span class="panel-tag">View</span>
+            </div>
+            <div class="option-row">
+              <div>
+                <span class="option-label">Fullscreen</span>
+                <span class="option-sub">Play without the browser around you (F)</span>
+              </div>
+              <button type="button" class="toggle-btn" id="set-fullscreen" role="switch" aria-checked="false">Off</button>
+            </div>
+            <div class="option-block">
+              <div class="option-head">
+                <span class="option-label">Display zoom</span>
+                <span class="option-sub">Make the sketchbook larger on your screen</span>
+              </div>
+              <div class="segmented" id="zoom-group" role="group" aria-label="Display zoom">
+                <button type="button" data-zoom="1" class="is-active">100%</button>
+                <button type="button" data-zoom="1.15">115%</button>
+                <button type="button" data-zoom="1.3">130%</button>
+              </div>
+            </div>
+            <div class="option-row">
+              <div>
+                <span class="option-label">Reduced motion</span>
+                <span class="option-sub">Calmer parallax, bobbing and transitions</span>
+              </div>
+              <button type="button" class="toggle-btn" id="set-reduced" role="switch" aria-checked="false">Off</button>
+            </div>
+          </section>
+
+          <section class="panel controls-panel" aria-labelledby="settings-controls-title">
+            <div class="panel-head">
+              <h3 id="settings-controls-title">Controls</h3>
+              <span class="panel-tag">Keyboard &amp; touch</span>
+            </div>
+            <div class="controls-table" role="table" aria-label="Controls">
+              <div class="controls-row" role="row"><span role="cell"><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></span><span role="cell">Move</span></div>
+              <div class="controls-row" role="row"><span role="cell"><kbd>Space</kbd> / <kbd>W</kbd> / <kbd>↑</kbd></span><span role="cell">Jump — hold for a higher leap</span></div>
+              <div class="controls-row" role="row"><span role="cell"><kbd>W</kbd> / <kbd>↑</kbd> near a vine</span><span role="cell">Climb</span></div>
+              <div class="controls-row" role="row"><span role="cell"><kbd>E</kbd></span><span role="cell">Interact, restore drawings, press marks</span></div>
+              <div class="controls-row" role="row"><span role="cell"><kbd>Q</kbd></span><span role="cell">Reveal hidden lines <em>(Chapter Three)</em></span></div>
+              <div class="controls-row" role="row"><span role="cell"><kbd>Esc</kbd> / <kbd>P</kbd></span><span role="cell">Pause &amp; resume</span></div>
+              <div class="controls-row" role="row"><span role="cell"><kbd>F</kbd></span><span role="cell">Toggle fullscreen</span></div>
+            </div>
+            <p class="panel-note">On touch screens, the on-screen pad appears during play: move with LEFT / RIGHT, then JUMP, USE and REVEAL.</p>
+          </section>
+
+          <section class="panel data-panel" aria-labelledby="settings-data-title">
+            <div class="panel-head">
+              <h3 id="settings-data-title">Sketchbook data</h3>
+              <span class="panel-tag" id="storage-status-tag">Local save</span>
+            </div>
+            <p class="panel-note" id="storage-note">Your journey saves automatically in this browser at checkpoints, restorations and memories.</p>
+            <div class="data-actions">
+              <button type="button" class="btn btn-danger" id="btn-reset-progress">Reset progress…</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CREDITS ============================== -->
+    <section id="screen-credits" class="screen page credits-page" aria-label="Credits" hidden>
+      <div class="page-inner narrow">
+        <header class="page-head">
+          <button type="button" class="btn btn-ghost" id="credits-back">← Back</button>
+          <div class="page-titles">
+            <p class="eyebrow">Behind the drawing</p>
+            <h2>Credits</h2>
+          </div>
+          <div class="page-meta"></div>
+        </header>
+        <article class="credits-sheet">
+          <p class="credits-lead">“Every unfinished line still has a story.”</p>
+          <div class="credit-row"><span>Concept, design &amp; story</span><strong>A handmade sketchbook, drawn in pencil and code</strong></div>
+          <div class="credit-row"><span>Illustration &amp; animation</span><strong>Procedural Canvas 2D — wobbly lines, hatching, paper grain</strong></div>
+          <div class="credit-row"><span>Music &amp; sound</span><strong>Generative Web Audio, composed live in your browser</strong></div>
+          <div class="credit-row"><span>Engine</span><strong>Vanilla JavaScript ES modules · no libraries · no build step</strong></div>
+          <div class="credit-row"><span>Palette</span><strong>Six tones of graphite, ink and paper</strong></div>
+          <div class="credit-row"><span>Special thanks</span><strong>To everyone who kept drawing</strong></div>
+          <p class="credits-end">The Last Sketch is a complete work of interactive fiction and play. No image files, fonts, audio files or third-party dependencies were used.</p>
+          <div class="credits-foot">
+            <button type="button" class="btn btn-primary" id="credits-done">Back to the cover</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================== STORY INTRO ============================== -->
+    <section id="screen-story" class="screen page story-screen" aria-label="Chapter introduction" hidden>
+      <div class="page-inner narrow story-inner">
+        <p class="eyebrow" id="story-eyebrow">Chapter One</p>
+        <h2 class="story-title" id="story-title">The Forgotten Forest</h2>
+        <p class="story-blurb" id="story-blurb"></p>
+        <div class="story-lines" id="story-lines"></div>
+        <div class="story-objective" id="story-objective"></div>
+        <div class="story-controls" aria-label="Controls reminder">
+          <span><kbd>A</kbd><kbd>D</kbd> move</span>
+          <span><kbd>Space</kbd> jump</span>
+          <span><kbd>E</kbd> interact</span>
+          <span><kbd>Esc</kbd> pause</span>
+        </div>
+        <div class="story-actions">
+          <button type="button" class="btn btn-primary btn-big" id="story-enter">Step into the sketch <span aria-hidden="true">→</span></button>
+          <button type="button" class="btn btn-ghost" id="story-back">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PLAY ============================== -->
+    <section id="screen-play" class="screen play" aria-label="Game" hidden>
+      <header class="hud" id="hud">
+        <div class="hud-left">
+          <button type="button" class="hud-btn" id="hud-pause" aria-label="Pause game (Esc or P)">
+            <span class="pause-glyph" aria-hidden="true"><i></i><i></i></span>
+            <span>PAUSE</span>
+          </button>
+          <div class="hud-title">
+            <span id="hud-chapter">Chapter One</span>
+            <strong id="hud-level">The Forgotten Forest</strong>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="hud-stat graphite-stat" title="Graphite — spend it to restore unfinished drawings">
+            <span class="gem" aria-hidden="true"></span>
+            <b id="hud-graphite">0</b>
+            <span class="hud-label">graphite</span>
+          </div>
+          <div class="hud-stat memory-stat" title="Memory fragments found">
+            <span class="pips" id="hud-memory-pips" aria-hidden="true"></span>
+            <b id="hud-memories">0/3</b>
+            <span class="hud-label">memories</span>
+          </div>
+          <div class="hud-stat timer-stat" title="Chapter time">
+            <span class="clock-dot" aria-hidden="true"></span>
+            <b id="hud-timer">00:00</b>
+          </div>
+          <div class="hud-stat reveal-stat" id="hud-reveal" hidden title="Reveal hidden lines (Q)">
+            <kbd>Q</kbd>
+            <span class="reveal-copy"><b id="hud-reveal-label">Reveal ready</b><i class="meter"><b id="hud-reveal-fill"></b></i></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="stage-wrap" id="stage-wrap">
+        <div class="stage-shell" id="stage-shell">
+          <canvas id="game-canvas" width="1280" height="720" aria-label="The Last Sketch game view"></canvas>
+          <div class="objective-card" id="objective-card" aria-label="Chapter objectives">
+            <h3>To draw</h3>
+            <ul id="objective-list"></ul>
+          </div>
+          <div class="area-tag" id="area-tag" hidden></div>
+          <div class="hint-note" id="hint-note" role="status" hidden>
+            <span class="hint-tag">Margin note</span>
+            <p id="hint-text"></p>
+          </div>
+          <div class="prompt-bar" id="prompt-bar" hidden>
+            <span class="prompt-key" id="prompt-key">E</span>
+            <div class="prompt-copy"><strong id="prompt-title"></strong><span id="prompt-sub"></span></div>
+          </div>
+          <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+          <div class="cine-caption" id="cine-caption" hidden>
+            <span class="cine-eyebrow" id="cine-eyebrow">Chapter finale</span>
+            <h2 id="cine-title"></h2>
+            <p id="cine-line"></p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="play-foot">
+        <div class="key-hints">
+          <span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> move</span>
+          <span><kbd>Space</kbd> jump</span>
+          <span><kbd>E</kbd> interact</span>
+          <span id="foot-reveal-hint" hidden><kbd>Q</kbd> reveal</span>
+          <span><kbd>Esc</kbd> pause</span>
+        </div>
+        <div class="save-chip" id="save-chip"><i aria-hidden="true"></i><span id="save-chip-text">All progress saved</span></div>
+      </footer>
+
+      <div class="touch-pad" id="touch-pad" aria-label="Touch controls">
+        <div class="touch-cluster touch-left">
+          <button type="button" class="tbtn" data-touch="left" aria-label="Move left">◀<small>LEFT</small></button>
+          <button type="button" class="tbtn" data-touch="right" aria-label="Move right">▶<small>RIGHT</small></button>
+        </div>
+        <div class="touch-cluster touch-right">
+          <button type="button" class="tbtn tbtn-small" data-touch="reveal" id="touch-reveal" aria-label="Reveal">Q<small>REVEAL</small></button>
+          <button type="button" class="tbtn tbtn-small" data-touch="interact" aria-label="Interact">E<small>USE</small></button>
+          <button type="button" class="tbtn tbtn-jump" data-touch="jump" aria-label="Jump">▲<small>JUMP</small></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== LEVEL COMPLETE ============================== -->
+    <section id="screen-complete" class="screen page complete-screen" aria-label="Chapter complete" hidden>
+      <div class="page-inner medium complete-inner">
+        <div class="complete-stamp" aria-hidden="true">Chapter restored</div>
+        <p class="eyebrow" id="complete-eyebrow">Chapter One · Complete</p>
+        <h2 class="complete-title" id="complete-title">The Forgotten Forest</h2>
+        <p class="complete-sub" id="complete-sub"></p>
+        <div class="complete-stats" id="complete-stats"></div>
+        <div class="complete-next" id="complete-next-copy"></div>
+        <div class="complete-actions">
+          <button type="button" class="btn btn-primary btn-big" id="btn-complete-next">Next chapter <span aria-hidden="true">→</span></button>
+          <button type="button" class="btn" id="btn-complete-replay">Replay chapter</button>
+          <button type="button" class="btn btn-ghost" id="btn-complete-levels">Level select</button>
+          <button type="button" class="btn btn-ghost" id="btn-complete-menu">Main menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ENDING ============================== -->
+    <section id="screen-ending" class="screen ending" aria-label="Ending and credits" hidden>
+      <canvas id="ending-canvas" width="1280" height="720" aria-hidden="true"></canvas>
+      <div class="ending-wash" aria-hidden="true"></div>
+      <div class="ending-inner">
+        <div class="ending-copy">
+          <p class="eyebrow">The last page</p>
+          <h2 class="ending-message">Every unfinished line still has a story.</h2>
+          <p class="ending-sub">The sketchbook is full of graphite and grey now. The margins are still yours to draw in.</p>
+          <div class="ending-stats" id="ending-stats"></div>
+        </div>
+        <aside class="ending-credits" aria-label="Credits">
+          <h3>Credits</h3>
+          <dl class="ending-credit-list">
+            <div><dt>Story, design &amp; code</dt><dd>A handmade sketchbook, drawn in pencil and JavaScript</dd></div>
+            <div><dt>Illustration &amp; animation</dt><dd>Procedural Canvas 2D pencilwork, hatching and paper grain</dd></div>
+            <div><dt>Music &amp; sound</dt><dd>Generative Web Audio, composed live in your browser</dd></div>
+            <div><dt>Special thanks</dt><dd>To everyone who kept drawing</dd></div>
+          </dl>
+          <p class="ending-credit-note">No image files. No audio files. No libraries. No build step. Just lines, chosen one after another.</p>
+          <div class="ending-actions">
+            <button type="button" class="btn btn-primary" id="btn-play-again">Play again</button>
+            <button type="button" class="btn" id="btn-ending-menu">Return to main menu</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div id="global-toasts" class="global-toasts" aria-live="polite"></div>
+    <div id="modal-root" class="modal-root" hidden></div>
+    <div id="sr-live" class="sr-only" aria-live="polite"></div>
+  </div>
+
+  <noscript>
+    <div class="noscript">The Last Sketch needs JavaScript enabled to draw itself.</div>
+  </noscript>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
